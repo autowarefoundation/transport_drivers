@@ -125,12 +125,10 @@ void UdpSocket::asyncSend(std::vector<uint8_t> & buff)
 
 void UdpSocket::asyncReceive(Functor func)
 {
-  boost::asio::ip::udp::endpoint sender_endpoint;
-
   m_func = std::move(func);
   m_udp_socket.async_receive_from(
     boost::asio::buffer(m_recv_buffer),
-    sender_endpoint,
+    sender_endpoint_,
     [this](boost::system::error_code error, std::size_t bytes_transferred)
     {
       asyncReceiveHandler(error, bytes_transferred);
