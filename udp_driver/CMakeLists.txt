@@ -36,14 +36,13 @@ ament_auto_add_library(${PROJECT_NAME} SHARED
   src/udp_socket.cpp
   src/udp_driver.cpp
 )
-ament_target_dependencies(${PROJECT_NAME} Boost)
+target_link_libraries(${PROJECT_NAME} Boost::headers)
 
 ament_auto_add_library(${PROJECT_NAME}_nodes SHARED
   src/udp_receiver_node.cpp
   src/udp_sender_node.cpp
 )
-ament_target_dependencies(${PROJECT_NAME}_nodes Boost)
-target_link_libraries(${PROJECT_NAME}_nodes ${PROJECT_NAME})
+target_link_libraries(${PROJECT_NAME}_nodes ${PROJECT_NAME} Boost::headers)
 
 rclcpp_components_register_node(${PROJECT_NAME}_nodes
   PLUGIN "drivers::boost_udp_driver::UdpReceiverNode"
@@ -59,8 +58,7 @@ ament_auto_add_executable(udp_bridge_node_exe
   src/udp_bridge_node.cpp
 )
 
-target_link_libraries(udp_bridge_node_exe ${PROJECT_NAME} ${PROJECT_NAME}_nodes)
-ament_target_dependencies(udp_bridge_node_exe Boost)
+target_link_libraries(udp_bridge_node_exe ${PROJECT_NAME} ${PROJECT_NAME}_nodes Boost::headers)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -78,15 +76,14 @@ if(BUILD_TESTING)
 
     ament_add_gtest(${TEST_UDP_DRIVER_EXE}
       test/${name}.cpp)
-    ament_target_dependencies(${TEST_UDP_DRIVER_EXE}
-      rclcpp
-      std_msgs
-      udp_msgs
-      lifecycle_msgs
-      Boost)
 
     target_include_directories(${TEST_UDP_DRIVER_EXE} PRIVATE include)
-    target_link_libraries(${TEST_UDP_DRIVER_EXE} ${PROJECT_NAME} ${PROJECT_NAME}_nodes)
+    target_link_libraries(${TEST_UDP_DRIVER_EXE} ${PROJECT_NAME} ${PROJECT_NAME}_nodes
+      ${rclcpp_TARGETS}
+      ${std_msgs_TARGETS}
+      ${udp_msgs_TARGETS}
+      ${lifecycle_msgs_TARGETS}
+      Boost::headers)
   endforeach()
 endif()
 

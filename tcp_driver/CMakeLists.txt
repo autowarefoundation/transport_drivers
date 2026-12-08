@@ -42,6 +42,6 @@ ament_auto_add_library(${PROJECT_NAME} SHARED
         src/http_client.cpp
         src/http_client_driver.cpp
         )
-ament_target_dependencies(${PROJECT_NAME} Boost)
+target_link_libraries(${PROJECT_NAME} Boost::headers)
 
 ament_auto_package()

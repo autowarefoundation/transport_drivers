@@ -43,10 +43,9 @@ if(BUILD_TESTING)
 
   ament_add_gtest(${TEST_UDP_DRIVER_EXE}
           test/${name}.cpp)
-  ament_target_dependencies(${TEST_UDP_DRIVER_EXE} std_msgs udp_msgs)
 
   target_include_directories(${TEST_UDP_DRIVER_EXE} PRIVATE include)
-  target_link_libraries(${TEST_UDP_DRIVER_EXE} ${PROJECT_NAME})
+  target_link_libraries(${TEST_UDP_DRIVER_EXE} ${PROJECT_NAME} ${std_msgs_TARGETS} ${udp_msgs_TARGETS})
 endif()
 
 target_compile_options(${PROJECT_NAME} PUBLIC "-O0" PRIVATE -Wall)
