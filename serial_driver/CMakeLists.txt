@@ -61,12 +61,11 @@ if(BUILD_TESTING)
     ament_add_gtest(${TEST_SERIAL_DRIVER_EXE}
       test/${name}.cpp
     )
-    ament_target_dependencies(${TEST_SERIAL_DRIVER_EXE}
-      rclcpp
-      lifecycle_msgs
-    )
     target_include_directories(${TEST_SERIAL_DRIVER_EXE} PRIVATE include)
-    target_link_libraries(${TEST_SERIAL_DRIVER_EXE} ${PROJECT_NAME} ${PROJECT_NAME_NODES})
+    target_link_libraries(${TEST_SERIAL_DRIVER_EXE} ${PROJECT_NAME} ${PROJECT_NAME_NODES}
+      ${rclcpp_TARGETS}
+      ${lifecycle_msgs_TARGETS}
+    )
   endforeach()
 endif()
 
